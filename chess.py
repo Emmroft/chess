@@ -71,12 +71,20 @@ while (quit != 'q'):
     boardict = {'R':'Ｒ','N':'Ｎ','B':'Ｂ','K':'Ｋ','Q':'Ｑ','P':'Ｐ',
                 '0':'　','r':'ｒ','n':'ｎ','b':'ｂ','k':'ｋ','q':'ｑ','p':'ｐ',
                 1:'１',2:'２',3:'３',4:'４',5:'５',6:'６',7:'７',8:'８'}
-    turn = 'lower'
+    turn = None
+    turns = 0
     rounds = 1
     finish = 0
+    cona1 = (4,4)
+    cona2 = (4,4)
 
     while (finish == 0):
+        kingstat = boards[cona2[0]][cona2[1]]
+        boards[cona2[0]][cona2[1]] = boards[cona1[0]][cona1[1]]
+        boards[cona1[0]][cona1[1]] = '0'
+
         print()
+        print('————————————')
         print('　　ａｂｃｄｅｆｇｈ　　')
         print('　　｜｜｜｜｜｜｜｜　　',end='')
         for i in range(0,8):
@@ -89,7 +97,33 @@ while (quit != 'q'):
         print('　　｜｜｜｜｜｜｜｜　　')
         print('　　ａｂｃｄｅｆｇｈ　　')
         print('')
-        print('回合数：', rounds, '\t', sep='', end='')
+        print('目前回合：', rounds, '\t', sep='', end='')
+        turns += 1
+        if (turns%2 == 0):
+            rounds += 1
+
+        if ((kingstat == 'k') or (kingstat == 'K')):
+            finish = 1
+            if (turn == 'lower'):
+                print('小写胜出!')
+                print('————————————')
+                print('—ＧＡＭＥ——ＯＶＥＲ—')
+                print('————————————')
+                print()
+                break
+            else:
+                print('大写胜出!')
+                print('————————————')
+                print('—ＧＡＭＥ——ＯＶＥＲ—')
+                print('————————————')
+                print()
+                break
+
+        if (turn == 'lower'):
+            turn = 'upper'
+        else:
+            turn = 'lower'
+
         if (turn == 'lower'):
             print('小写执棋')
         else:
@@ -206,10 +240,4 @@ while (quit != 'q'):
                     print('\t输入无效')
             else:
                 print('\t输入无效')
-   
-        boards[cona2[0]][cona2[1]] = boards[cona1[0]][cona1[1]]
-        boards[cona1[0]][cona1[1]] = '0'
-        if (turn == 'lower'):
-            turn = 'upper'
-        else:
-            turn = 'lower'
+
