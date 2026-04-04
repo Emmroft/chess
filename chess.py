@@ -4,6 +4,57 @@ def Rr(x1,y1,x2,y2):
     else:
         return False
 
+def Nn(x1,y1,x2,y2):
+    i = x2 - x1
+    j = y2 -y1
+    if ((i == 2) or (i == -2)):
+        if ((j == 1) or (j == -1)):
+            return True
+        else:
+            return False
+    elif ((i == 1) or (i == -1)):
+        if ((j == 2) or (j == -2)):
+            return True
+        else:
+            return False
+    else:
+        return False
+
+def Bb(x1,y1,x2,y2):
+    return True
+
+def Kk(x1,y1,x2,y2):
+    i = x2 - x1
+    j = y2 - y1
+    if i == 0:
+        if ((j == -1) or (j == 1)):
+            return True
+        else:
+            return False
+    elif ((i == 1) or (i == -1)):
+        if (-1 <= j <= 1):
+            return True
+        else:
+            return False
+    else:
+        return False
+
+def Qq(x1,y1,x2,y2):
+    return True
+
+def Pp(x1,y1,x2,y2):
+    i = x2 - x1
+    if (turn == 'lower'):   
+        if i == -1:
+            return True
+        else:
+            return False
+    else:
+        if i == 1:
+            return True
+        else:
+            return False
+
 quit = 0
 while (quit != 'q'):
     quit = input('开始新一局/q退出：')
@@ -87,6 +138,31 @@ while (quit != 'q'):
                                             invalid = 0
                                         else:
                                             print('\t输入无效')
+                                    case 'n':
+                                        if Nn(cona1[0],cona1[1],cona2[0],cona2[1]):
+                                            invalid = 0
+                                        else:
+                                            print('\t输入无效')
+                                    case 'b':
+                                        if Bb(cona1[0],cona1[1],cona2[0],cona2[1]):
+                                            invalid = 0
+                                        else:
+                                            print('\t输入无效')
+                                    case 'k':
+                                        if Kk(cona1[0],cona1[1],cona2[0],cona2[1]):
+                                            invalid = 0
+                                        else:
+                                            print('\t输入无效')
+                                    case 'q':
+                                        if Qq(cona1[0],cona1[1],cona2[0],cona2[1]):
+                                            invalid = 0
+                                        else:
+                                            print('\t输入无效')
+                                    case 'p':
+                                        if Pp(cona1[0],cona1[1],cona2[0],cona2[1]):
+                                            invalid = 0
+                                        else:
+                                            print('\t输入无效')
                             else:
                                 print('\t输入无效')
                         else:
@@ -94,6 +170,31 @@ while (quit != 'q'):
                                 match boards[cona1[0]][cona1[1]]:
                                     case 'R':
                                         if Rr(cona1[0],cona1[1],cona2[0],cona2[1]):
+                                            invalid = 0
+                                        else:
+                                            print('\t输入无效')
+                                    case 'N':
+                                        if Nn(cona1[0],cona1[1],cona2[0],cona2[1]):
+                                            invalid = 0
+                                        else:
+                                            print('\t输入无效')
+                                    case 'B':
+                                        if Bb(cona1[0],cona1[1],cona2[0],cona2[1]):
+                                            invalid = 0
+                                        else:
+                                            print('\t输入无效')
+                                    case 'K':
+                                        if Kk(cona1[0],cona1[1],cona2[0],cona2[1]):
+                                            invalid = 0
+                                        else:
+                                            print('\t输入无效')
+                                    case 'Q':
+                                        if Qq(cona1[0],cona1[1],cona2[0],cona2[1]):
+                                            invalid = 0
+                                        else:
+                                            print('\t输入无效')
+                                    case 'P':
+                                        if Pp(cona1[0],cona1[1],cona2[0],cona2[1]):
                                             invalid = 0
                                         else:
                                             print('\t输入无效')
