@@ -23,6 +23,7 @@ while (quit != 'q'):
     turn = 'lower'
     rounds = 1
     finish = 0
+
     while (finish == 0):
         print()
         print('　　ａｂｃｄｅｆｇｈ　　')
@@ -42,6 +43,7 @@ while (quit != 'q'):
             print('小写执棋')
         else:
             print('大写执棋')
+
         invalid = 1
         while (invalid == 1):
             conain1 = input('输入棋子坐标：')
@@ -67,12 +69,7 @@ while (quit != 'q'):
                     print('\t输入无效')
             else:
                 print('\t输入无效')
-        print(cona1)
 
-
-
-
-        
         invalid = 1
         while (invalid == 1):
             conain2 = input('输入落子坐标：')
@@ -108,11 +105,10 @@ while (quit != 'q'):
                     print('\t输入无效')
             else:
                 print('\t输入无效')
-
-
-
-
-                
+   
         boards[cona2[0]][cona2[1]] = boards[cona1[0]][cona1[1]]
         boards[cona1[0]][cona1[1]] = '0'
-        print(cona2)
+        if (turn == 'lower'):
+            turn = 'upper'
+        else:
+            turn = 'lower'
