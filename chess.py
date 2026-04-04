@@ -14,15 +14,15 @@ boardict = {'R':'Ｒ','N':'Ｎ','B':'Ｂ','K':'Ｋ','Q':'Ｑ','P':'Ｐ',
             1:'１',2:'２',3:'３',4:'４',5:'５',6:'６',7:'７',8:'８'}
 turn = 'lower'
 rounds = 1
-while quit != 'q':
+while (quit != 'q'):
     print('　　ａｂｃｄｅｆｇｈ　　')
     print('　　｜｜｜｜｜｜｜｜　　',end='')
     for i in range(0,8):
         print('')
-        print(boardict[i+1], '—', sep='', end='')
+        print(boardict[9 - i - 1], '—', sep='', end='')
         for j in  range(0,8):
             print(boardict[boards[i][j]], end='')
-        print('—', boardict[i+1], sep='', end='')
+        print('—', boardict[9 - i - 1], sep='', end='')
     print('')
     print('　　｜｜｜｜｜｜｜｜　　')
     print('　　ａｂｃｄｅｆｇｈ　　')
@@ -32,5 +32,47 @@ while quit != 'q':
         print('小写执棋')
     else:
         print('大写执棋')
-    codnat = input('输入坐标：')
+    invalid = 1
+    while (invalid == 1):
+        conain1 = input('输入棋子坐标：')
+        if len(conain1) == 2:
+            if (97 <= ord(conain1[0]) <= 104):
+                if (49 <= ord(conain1[1]) <= 56):
+                    a = 7 - ord(conain1[1]) + 49
+                    b = ord(conain1[0]) - 97
+                    cona1 = (a,b)
+                    if (turn == 'lower'):
+                        if (97 <= ord(boards[cona1[0]][cona1[1]]) <= 122):
+                            invalid = 0
+                        else:
+                            print('\t输入无效')
+                    else:
+                        if (65 <= ord(boards[cona1[0]][cona1[1]]) <= 90):
+                            invalid = 0
+                        else:
+                            print('\t输入无效')
+                else:
+                    print('\t输入无效')
+            else:
+                print('\t输入无效')
+        else:
+            print('\t输入无效')
+    print(cona1)
+    invalid = 1
+    while (invalid == 1):
+        conain2 = input('输入落子坐标：')
+        if len(conain1) == 2:
+            if (97 <= ord(conain2[0]) <= 104):
+                if (49 <= ord(conain2[1]) <= 56):
+                    a = 7 - ord(conain2[1]) + 49
+                    b = ord(conain2[0]) - 97
+                    cona2 = (a,b)
+                    invalid = 0
+                else:
+                    print('\t输入无效')
+            else:
+                print('\t输入无效')
+        else:
+            print('\t输入无效')
+    print(cona2)
     quit = input()
